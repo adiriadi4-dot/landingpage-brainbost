@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b20">
+<meta name="description" content="BRAIN BOOSTER - Interactive brain training game. Challenge your logic, mathematics, language and general knowledge.">
+<title>BRAIN BOOSTER | Train Your Brain</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#070b20;
+  --panel:#111a38;
+  --blue:#35c7ff;
+  --purple:#9b70ff;
+  --gold:#ffc857;
+  --white:#f7f9ff;
+  --muted:#aab6d4;
+  --line:rgba(151,180,255,.17);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+button{font:inherit}
+
+.background{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+  radial-gradient(circle at 15% 10%,#1766b83a,transparent 35%),
+  radial-gradient(circle at 85% 30%,#8546d43a,transparent 35%),
+  radial-gradient(circle at 50% 90%,#00c3ff1b,transparent 40%);
+}
+
+.grid{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.13;
+  background-image:
+  linear-gradient(#5caaff33 1px,transparent 1px),
+  linear-gradient(90deg,#5caaff33 1px,transparent 1px);
+  background-size:55px 55px;
+}
+
+.container{
+  width:min(1150px,calc(100% - 40px));
+  margin:auto;
+}
+
+nav{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:'Space Grotesk';
+  font-weight:800;
+  font-size:18px;
+}
+
+.logo-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  font-size:24px;
+  background:linear-gradient(135deg,#35c7ff,#765cff);
+  box-shadow:0 0 25px #35c7ff55;
+}
+
+.nav-links{
+  display:flex;
+  gap:27px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+}
+
+.nav-links a:hover{color:white}
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  border-radius:13px;
+  padding:15px 23px;
+  font-size:14px;
+  font-weight:800;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.primary{
+  background:linear-gradient(100deg,#ffe18a,#ffb82e);
+  color:#11152b;
+  box-shadow:0 8px 30px #ffbd4540;
+}
+
+.primary:hover{
+  box-shadow:0 15px 40px #ffbd4570;
+}
+
+.secondary{
+  border:1px solid #8ba8e955;
+  color:white;
+  background:#132044aa;
+}
+
+.hero{
+  min-height:680px;
+  padding:85px 0;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:45px;
+  align-items:center;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 14px;
+  border-radius:30px;
+  border:1px solid #52c9ff55;
+  color:#9ce5ff;
+  background:#12355a77;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.3px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  background:#65f4ce;
+  border-radius:50%;
+  box-shadow:0 0 12px #65f4ce;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  50%{opacity:.3;transform:scale(.7)}
+}
+
+h1{
+  font-family:'Space Grotesk';
+  font-size:clamp(48px,6vw,76px);
+  line-height:1;
+  letter-spacing:-3px;
+  margin:25px 0;
+}
+
+.gradient{
+  background:linear-gradient(100deg,#fff,#72dcff,#b49aff,#ffd36b);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero-text{
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.8;
+  max-width:570px;
+}
+
+.actions{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin:30px 0 20px;
+}
+
+.small{
+  color:#8292b7;
+  font-size:12px;
+}
+
+.price-line{
+  margin-top:25px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.price-line strong{
+  color:var(--gold);
+  font-family:'Space Grotesk';
+  font-size:32px;
+}
+
+.price-line span{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+/* HERO VISUAL */
+
+.visual{
+  position:relative;
+  min-height:470px;
+  display:grid;
+  place-items:center;
+}
+
+.orbit{
+  position:absolute;
+  width:430px;
+  max-width:90%;
+  aspect-ratio:1;
+  border:1px solid #53bfff42;
+  border-radius:50%;
+  box-shadow:0 0 70px #318bff19;
+  animation:rotate 30s linear infinite;
+}
+
+.orbit:before{
+  content:"";
+  position:absolute;
+  inset:40px;
+  border:1px solid #a07aff55;
+  border-radius:50%;
+}
+
+@keyframes rotate{
+  to{transform:rotate(360deg)}
+}
+
+.brain-card{
+  width:340px;
+  max-width:90%;
+  aspect-ratio:.95;
+  border:1px solid #76d8ff55;
+  border-radius:30px;
+  background:linear-gradient(145deg,#173d70dd,#17113cdd);
+  box-shadow:0 30px 90px #0008,0 0 70px #3d8fff30;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:float 5s ease-in-out infinite;
+}
+
+.brain{
+  font-size:150px;
+  filter:drop-shadow(0 0 28px #4ccfff);
+  animation:glow 3s infinite alternate;
+}
+
+@keyframes float{
+  50%{transform:translateY(-15px)}
+}
+
+@keyframes glow{
+  to{filter:drop-shadow(0 0 45px #a57aff)}
+}
+
+.brain-title{
+  font-family:'Space Grotesk';
+  font-weight:800;
+  font-size:21px;
+  letter-spacing:2px;
+}
+
+.brain-sub{
+  color:#a9c9ff;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:8px;
+}
+
+.chip{
+  position:absolute;
+  padding:12px 15px;
+  background:#101d40ed;
+  border:1px solid #83cfff55;
+  border-radius:13px;
+  font-size:12px;
+  font-weight:800;
+  box-shadow:0 12px 35px #0005;
+  animation:float 4s ease-in-out infinite;
+}
+
+.c1{top:12%;left:0}
+.c2{top:20%;right:0;animation-delay:1s}
+.c3{bottom:20%;left:0;animation-delay:1.5s}
+.c4{bottom:12%;right:0;animation-delay:.5s}
+
+/* SECTIONS */
+
+section{padding:85px 0}
+
+.heading{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 45px;
+}
+
+.kicker{
+  color:#7fdfff;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+h2{
+  font-family:'Space Grotesk';
+  font-size:clamp(32px,4vw,48px);
+  margin:15px 0;
+  letter-spacing:-1.5px;
+}
+
+.heading p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.grid4{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.card{
+  padding:25px 20px;
+  background:linear-gradient(145deg,#132247,#0c1530);
+  border:1px solid var(--line);
+  border-radius:20px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:#61cfff88;
+  box-shadow:0 18px 45px #0004;
+}
+
+.icon{
+  width:50px;
+  height:50px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:#2d72bd33;
+  font-size:25px;
+  margin-bottom:18px;
+}
+
+.card h3{
+  font-family:'Space Grotesk';
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.banner{
+  border:1px solid #70cfff42;
+  border-radius:25px;
+  padding:38px;
+  background:linear-gradient(110deg,#122c50,#211849);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+
+.banner h2{font-size:32px}
+.banner p{color:var(--muted);line-height:1.7}
+
+.step-number{
+  color:var(--blue);
+  font-size:32px;
+  font-family:'Space Grotesk';
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.check-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin-top:25px;
+}
+
+.check-item{
+  padding:17px;
+  background:#111d3b;
+  border:1px solid var(--line);
+  border-radius:14px;
+  font-size:14px;
+}
+
+.check-item span{color:#6df0c2;margin-right:9px}
+
+/* PRICING */
+
+.pricing{
+  max-width:550px;
+  margin:auto;
+  padding:38px;
+  text-align:center;
+  border-radius:28px;
+  border:1px solid #8b9dff55;
+  background:linear-gradient(145deg,#172a52,#171338);
+  box-shadow:0 25px 80px #0005;
+}
+
+.pricing-price{
+  font-family:'Space Grotesk';
+  font-size:65px;
+  font-weight:800;
+  margin:15px 0;
+  color:var(--gold);
+}
+
+.pricing p{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.included{
+  text-align:left;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin:28px 0;
+}
+
+.included div{
+  font-size:13px;
+  color:#dce6ff;
+}
+
+.pricing .btn{width:100%}
+
+/* FAQ */
+
+.faq{
+  max-width:800px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:12px;
+  padding:18px 20px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  background:#111d3b;
+}
+
+.faq-question{
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+  font-weight:800;
+  gap:15px;
+}
+
+.faq-answer{
+  display:none;
+  padding-top:15px;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:13px;
+}
+
+.faq-item.open .faq-answer{display:block}
+
+.final{
+  text-align:center;
+  padding:90px 20px;
+  background:radial-gradient(ellipse at center,#17396b88,transparent 65%);
+}
+
+.final h2{font-size:clamp(35px,5vw,55px)}
+
+.final p{
+  color:var(--muted);
+  margin:15px 0 28px;
+}
+
+footer{
+  padding:25px 0;
+  border-top:1px solid var(--line);
+  color:#8290b1;
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero-text{margin:auto}
+  .actions,.price-line{justify-content:center}
+  .visual{min-height:430px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .banner{flex-direction:column;text-align:center}
+}
+
+@media(max-width:550px){
+  .container{width:calc(100% - 30px)}
+  h1{font-size:51px}
+  .hero{padding:55px 0}
+  .hero-text{font-size:15px}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+  .visual{min-height:370px}
+  .brain-card{width:270px}
+  .brain{font-size:120px}
+  .chip{font-size:10px;padding:9px}
+  .grid4,.grid3{grid-template-columns:1fr}
+  .check-list,.included{grid-template-columns:1fr}
+  .pricing{padding:25px 18px}
+  .pricing-price{font-size:52px}
+  footer{flex-direction:column;text-align:center}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+
+<header class="container">
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-icon">🧠</span>
+    BRAIN BOOSTER
+  </a>
+
+  <div class="nav-links">
+    <a href="#categories">Categories</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <a class="btn primary" href="https://muhammadriadi.gumroad.com/l/usxyn?wanted=true" target="_blank" rel="noopener">
+    GET ACCESS — $4.99 ↗
+  </a>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="container hero">
+
+<div class="reveal">
+  <div class="badge"><span class="dot"></span> YOUR DAILY MIND CHALLENGE</div>
+
+  <h1>
+    SHARPEN<br>
+    YOUR MIND.<br>
+    <span class="gradient">LEVEL UP.</span>
+  </h1>
+
+  <p class="hero-text">
+    Turn screen time into brain time. Explore exciting challenges in logic,
+    mathematics, general knowledge, and language.
+    Earn XP, track your progress, and keep challenging yourself.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="https://muhammadriadi.gumroad.com/l/usxyn?wanted=true" target="_blank" rel="noopener">
+      ⚡ GET BRAIN BOOSTER — $4.99
+    </a>
+
+    <a class="btn secondary" href="#categories">
+      EXPLORE CHALLENGES ↓
+    </a>
+  </div>
+
+  <div class="small">One-time purchase · Browser-based access · No installation required</div>
+
+  <div class="price-line">
+    <strong>$4.99</strong>
+    <span>One-time price<br>Secure Gumroad checkout</span>
+  </div>
+</div>
+
+<div class="visual">
+  <div class="orbit"></div>
+
+  <div class="brain-card">
+    <div class="brain">🧠</div>
+    <div class="brain-title">BRAIN BOOSTER</div>
+    <div class="brain-sub">THINK • PLAY • PROGRESS</div>
+  </div>
+
+  <div class="chip c1">🧩 LOGIC MODE</div>
+  <div class="chip c2">🔢 MATH CHALLENGE</div>
+  <div class="chip c3">🏆 EARN XP</div>
+  <div class="chip c4">✨ LEVEL UP</div>
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+<div class="container">
+
+<div class="heading reveal">
+  <div class="kicker">FOUR WAYS TO CHALLENGE YOURSELF</div>
+  <h2>One App. <span class="gradient">Four Brain Zones.</span></h2>
+  <p>Explore different challenge categories and put your knowledge and thinking skills to the test.</p>
+</div>
+
+<div class="grid4">
+
+<div class="card reveal">
+  <div class="icon">🌍</div>
+  <h3>General Knowledge</h3>
+  <p>Explore different topics, test what you know, and discover interesting facts about the world.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🧩</div>
+  <h3>Logic & Reasoning</h3>
+  <p>Challenge your reasoning, analytical thinking, and problem-solving skills.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🔢</div>
+  <h3>Mathematics</h3>
+  <p>Put your calculation skills and numerical reasoning to the test.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🔤</div>
+  <h3>Language</h3>
+  <p>Test your vocabulary, word recognition, and language knowledge.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+<div class="container">
+
+<div class="heading reveal">
+  <div class="kicker">BUILT TO KEEP YOU ENGAGED</div>
+  <h2>More Than a Quiz.<br><span class="gradient">A Progress Journey.</span></h2>
+  <p>Enjoy a game experience where every session gives you a new goal.</p>
+</div>
+
+<div class="grid3">
+
+<div class="card reveal">
+  <div class="icon">🎚️</div>
+  <h3>Custom Game Settings</h3>
+  <p>Choose your preferred game mode, difficulty, and number of questions.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🧠</div>
+  <h3>Adaptive Difficulty</h3>
+  <p>Challenge difficulty can adjust based on your answers.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🔀</div>
+  <h3>Randomized Questions</h3>
+  <p>Enjoy varied question combinations for a fresh experience.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🔥</div>
+  <h3>Daily Challenge</h3>
+  <p>Take on a daily challenge featuring 25 questions.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">⭐</div>
+  <h3>XP & Level Progression</h3>
+  <p>Earn 15 XP for every correct answer and progress through levels.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">📊</div>
+  <h3>Player Statistics</h3>
+  <p>Track scores, best results, games played, streaks, XP, and level.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🏆</div>
+  <h3>Personal Leaderboard</h3>
+  <p>Keep your 10 best game results on your device.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">📖</div>
+  <h3>Wrong Answer Review</h3>
+  <p>Revisit incorrect answers and learn from your previous attempts.</p>
+</div>
+
+<div class="card reveal">
+  <div class="icon">🥇</div>
+  <h3>Achievements & Profile</h3>
+  <p>Create your player identity and work toward achievement titles.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROMO BANNER -->
+
+<section class="container">
+<div class="banner reveal">
+  <div>
+    <h2>Make Every Question Count.</h2>
+    <p>Play a quick round, take on the daily challenge, and see how far you can progress.</p>
+  </div>
+
+  <a class="btn primary" href="https://muhammadriadi.gumroad.com/l/usxyn?wanted=true" target="_blank" rel="noopener">
+    START CHALLENGE ↗
+  </a>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how">
+<div class="container">
+
+<div class="heading reveal">
+  <div class="kicker">GET STARTED IN MINUTES</div>
+  <h2>How It <span class="gradient">Works</span></h2>
+  <p>No complicated setup. Get access and start playing.</p>
+</div>
+
+<div class="grid3">
+
+<div class="card reveal">
+  <div class="step-number">01</div>
+  <h3>Get Access</h3>
+  <p>Purchase through Gumroad and follow the product access instructions.</p>
+</div>
+
+<div class="card reveal">
+  <div class="step-number">02</div>
+  <h3>Choose Your Challenge</h3>
+  <p>Open the web application, enter your player name, and choose a category.</p>
+</div>
+
+<div class="card reveal">
+  <div class="step-number">03</div>
+  <h3>Play & Progress</h3>
+  <p>Answer questions, earn XP, review your results, and beat your personal best.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- AUDIENCE -->
+
+<section>
+<div class="container">
+
+<div class="heading reveal">
+  <div class="kicker">MADE FOR CURIOUS MINDS</div>
+  <h2>Who Is It <span class="gradient">For?</span></h2>
+  <p>If you enjoy learning, quizzes, and mental challenges, BRAIN BOOSTER is for you.</p>
+</div>
+
+<div class="check-list">
+  <div class="check-item reveal"><span>✓</span> Students and lifelong learners</div>
+  <div class="check-item reveal"><span>✓</span> Quiz and puzzle enthusiasts</div>
+  <div class="check-item reveal"><span>✓</span> Teachers and educators</div>
+  <div class="check-item reveal"><span>✓</span> Families and curious minds</div>
+  <div class="check-item reveal"><span>✓</span> Logic and mathematics fans</div>
+  <div class="check-item reveal"><span>✓</span> Anyone who loves learning</div>
+</div>
+
+</div>
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing">
+<div class="container">
+
+<div class="heading reveal">
+  <div class="kicker">SIMPLE ONE-TIME PRICE</div>
+  <h2>Your Next Challenge <span class="gradient">Starts Here.</span></h2>
+  <p>Get access to the BRAIN BOOSTER web application for one straightforward price.</p>
+</div>
+
+<div class="pricing reveal">
+
+  <div class="badge">BRAIN BOOSTER DIGITAL ACCESS</div>
+
+  <div class="pricing-price">$4.99 <small style="font-size:17px">USD</small></div>
+
+  <p>One-time purchase for access to the hosted browser-based application.</p>
+
+  <div class="included">
+    <div>✓ Four challenge categories</div>
+    <div>✓ Custom game settings</div>
+    <div>✓ Adaptive difficulty</div>
+    <div>✓ Randomized questions</div>
+    <div>✓ Daily 25-question challenge</div>
+    <div>✓ XP and level progression</div>
+    <div>✓ Player statistics</div>
+    <div>✓ Achievements</div>
+    <div>✓ Wrong answer review</div>
+    <div>✓ Personal leaderboard</div>
+    <div>✓ Mobile browser access</div>
+    <div>✓ Desktop browser access</div>
+  </div>
+
+  <a class="btn primary" style="width:100%"
+  href="https://muhammadriadi.gumroad.com/l/usxyn?wanted=true"
+  target="_blank" rel="noopener">
+    🛒 BUY BRAIN BOOSTER — $4.99
+  </a>
+
+  <p style="font-size:11px;margin-top:18px">
+    Checkout is handled by Gumroad. Review product details and access instructions at checkout.
+  </p>
+
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+<div class="container">
+
+<div class="heading reveal">
+  <div class="kicker">NEED TO KNOW?</div>
+  <h2>Frequently Asked <span class="gradient">Questions</span></h2>
+  <p>Everything you need to know before starting.</p>
+</div>
+
+<div class="faq">
+
+<div class="faq-item">
+  <div class="faq-question">Do I need to install an app? <span>＋</span></div>
+  <div class="faq-answer">No installation is required. BRAIN BOOSTER runs directly in a compatible web browser.</div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">Can I use it on my smartphone? <span>＋</span></div>
+  <div class="faq-answer">Yes. You can access it through a compatible browser on desktop, laptop, tablet, and smartphone.</div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">What categories are included? <span>＋</span></div>
+  <div class="faq-answer">General Knowledge, Logic & Reasoning, Mathematics, and Language.</div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">How does the XP system work? <span>＋</span></div>
+  <div class="faq-answer">The game awards 15 XP for every correct answer. XP contributes to your player progression.</div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">Does the leaderboard sync between devices? <span>＋</span></div>
+  <div class="faq-answer">The personal leaderboard stores your 10 best results locally in your browser. It does not automatically synchronize between devices.</div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">Is this a downloadable application? <span>＋</span></div>
+  <div class="faq-answer">No. This product provides access to a hosted web application, not a native mobile app or downloadable source-code package.</div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">Will it increase my IQ? <span>＋</span></div>
+  <div class="faq-answer">BRAIN BOOSTER provides educational entertainment and opportunities to practice knowledge and reasoning. It does not guarantee measurable IQ or cognitive improvements.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="final">
+<div class="container reveal">
+  <div class="kicker">READY WHEN YOU ARE</div>
+
+  <h2>Think Bigger.<br><span class="gradient">Play Smarter.</span></h2>
+
+  <p>Challenge your knowledge. Earn XP. Keep moving forward.</p>
+
+  <a class="btn primary" href="https://muhammadriadi.gumroad.com/l/usxyn?wanted=true" target="_blank" rel="noopener">
+    GET BRAIN BOOSTER — $4.99 ↗
+  </a>
+</div>
+</section>
+
+</main>
+
+<footer class="container">
+  <div><strong>🧠 BRAIN BOOSTER</strong> · Train Your Brain. Level Up.</div>
+  <div>Digital Product · © <span id="year"></span></div>
+</footer>
+
+<script>
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  observer.observe(el);
+});
+
+/* FAQ INTERACTION */
+
+document.querySelectorAll('.faq-question').forEach(question=>{
+  question.addEventListener('click',()=>{
+    question.parentElement.classList.toggle('open');
+    const answer=question.nextElementSibling;
+    answer.style.display =
+      answer.style.display === 'block' ? 'none' : 'block';
+  });
+});
+
+/* COPYRIGHT YEAR */
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
